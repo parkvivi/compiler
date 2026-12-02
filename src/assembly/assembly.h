@@ -12,14 +12,15 @@
 
 #define COMECO_VAR_LOCAIS 2
 
-// === SISTEMA OPERACIONAL ===
-// tamanho do bloco de controle de processo
 #define TAMANHO_BCP 34
-// endereço em que começa o programa de usuário na memória de instruções
 #define COMECO_PROGRAMA_USUARIO 1800
-// tamanho de um arquivo no HD
 #define TAMANHO_ARQUIVO 200
-// === FIM SISTEMA OPERACIONAL ===
+
+#define CODIGO_FIM "1"
+#define CODIGO_INPUT "2"
+#define CODIGO_OUTPUT "3"
+
+#define SERVICO_INTERRUPCAO "sap"
 
 typedef enum {
     OP_ADD,
@@ -50,11 +51,15 @@ typedef enum {
     OP_WCPSR,
     OP_WLCD,
     OP_LDHD,
-    OP_STHD,
+    OP_RUP,
     OP_RIR1,
+    OP_ROS,
     OP_WB,
     OP_QTM,
-    OP_SWB
+    OP_SWB,
+    OP_STHD,
+    OP_SVC,
+    OP_WSAP
 } OperacaoInstrucao;
 
 typedef enum {

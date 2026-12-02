@@ -1,66 +1,79 @@
 Relatorio de escopos e simbolos
 
-Escopo #4 (nivel 4)
-  (sem simbolos)
-
-Escopo #3 (nivel 3)
-  (sem simbolos)
-
 Escopo #2 (nivel 2)
   (sem simbolos)
 
+Escopo #3 (nivel 2)
+  (sem simbolos)
+
+Escopo #4 (nivel 2)
+  (sem simbolos)
+
 Escopo #1 (nivel 1)
-  - programa | categoria=variavel | tipo=int | vetor=nao
-  - i | categoria=variavel | tipo=int | vetor=nao
+  - dado | categoria=variavel | tipo=int | vetor=nao
+  - motivo | categoria=variavel | tipo=int | vetor=nao
+
+Escopo #8 (nivel 4)
+  (sem simbolos)
+
+Escopo #7 (nivel 3)
+  (sem simbolos)
 
 Escopo #6 (nivel 2)
   (sem simbolos)
 
 Escopo #5 (nivel 1)
+  - programa | categoria=variavel | tipo=int | vetor=nao
+  - i | categoria=variavel | tipo=int | vetor=nao
+
+Escopo #10 (nivel 2)
+  (sem simbolos)
+
+Escopo #9 (nivel 1)
   - indicePrograma | categoria=variavel | tipo=int | vetor=nao
 
-Escopo #7 (nivel 1)
+Escopo #11 (nivel 1)
   - programaEscalonado | categoria=variavel | tipo=int | vetor=nao
   - maximoProgramas | categoria=variavel | tipo=int | vetor=nao
   - programaAtual | categoria=variavel | tipo=int | vetor=nao
 
-Escopo #10 (nivel 3)
+Escopo #14 (nivel 3)
   (sem simbolos)
 
-Escopo #11 (nivel 3)
-  (sem simbolos)
-
-Escopo #12 (nivel 3)
-  (sem simbolos)
-
-Escopo #13 (nivel 3)
-  (sem simbolos)
-
-Escopo #9 (nivel 2)
-  (sem simbolos)
-
-Escopo #14 (nivel 2)
-  (sem simbolos)
-
-Escopo #17 (nivel 4)
-  (sem simbolos)
-
-Escopo #18 (nivel 4)
-  (sem simbolos)
-
-Escopo #19 (nivel 4)
-  (sem simbolos)
-
-Escopo #20 (nivel 4)
+Escopo #15 (nivel 3)
   (sem simbolos)
 
 Escopo #16 (nivel 3)
   (sem simbolos)
 
-Escopo #15 (nivel 2)
+Escopo #17 (nivel 3)
   (sem simbolos)
 
-Escopo #8 (nivel 1)
+Escopo #13 (nivel 2)
+  (sem simbolos)
+
+Escopo #18 (nivel 2)
+  (sem simbolos)
+
+Escopo #21 (nivel 4)
+  (sem simbolos)
+
+Escopo #22 (nivel 4)
+  (sem simbolos)
+
+Escopo #23 (nivel 4)
+  (sem simbolos)
+
+Escopo #24 (nivel 4)
+  (sem simbolos)
+
+Escopo #20 (nivel 3)
+  (sem simbolos)
+
+Escopo #19 (nivel 2)
+  (sem simbolos)
+
+Escopo #12 (nivel 1)
   - quantidadeProgramasFinalizados | categoria=variavel | tipo=int | vetor=nao
   - programasFinalizados | categoria=variavel | tipo=int | vetor=sim | tamanho=3
   - indicesProgramas | categoria=variavel | tipo=int | vetor=sim | tamanho=3
@@ -68,68 +81,56 @@ Escopo #8 (nivel 1)
   - flagFim | categoria=variavel | tipo=int | vetor=nao
   - i | categoria=variavel | tipo=int | vetor=nao
 
-Escopo #22 (nivel 2)
+Escopo #26 (nivel 2)
   (sem simbolos)
-
-Escopo #23 (nivel 2)
-  (sem simbolos)
-
-Escopo #25 (nivel 3)
-  (sem simbolos)
-
-Escopo #24 (nivel 2)
-  (sem simbolos)
-
-Escopo #21 (nivel 1)
-  - indicePrograma | categoria=variavel | tipo=int | vetor=nao
-  - novoNome | categoria=variavel | tipo=int | vetor=nao
-  - i | categoria=variavel | tipo=int | vetor=nao
 
 Escopo #27 (nivel 2)
   (sem simbolos)
 
-Escopo #26 (nivel 1)
+Escopo #29 (nivel 3)
+  (sem simbolos)
+
+Escopo #28 (nivel 2)
+  (sem simbolos)
+
+Escopo #25 (nivel 1)
   - indicePrograma | categoria=variavel | tipo=int | vetor=nao
-
-Escopo #30 (nivel 3)
-  (sem simbolos)
-
-Escopo #29 (nivel 2)
-  (sem simbolos)
+  - novoNome | categoria=variavel | tipo=int | vetor=nao
+  - i | categoria=variavel | tipo=int | vetor=nao
 
 Escopo #31 (nivel 2)
   (sem simbolos)
 
-Escopo #33 (nivel 3)
+Escopo #30 (nivel 1)
+  - indicePrograma | categoria=variavel | tipo=int | vetor=nao
+
+Escopo #34 (nivel 3)
   (sem simbolos)
 
-Escopo #32 (nivel 2)
-  (sem simbolos)
-
-Escopo #34 (nivel 2)
+Escopo #33 (nivel 2)
   (sem simbolos)
 
 Escopo #35 (nivel 2)
   (sem simbolos)
 
-Escopo #28 (nivel 1)
+Escopo #37 (nivel 3)
+  (sem simbolos)
+
+Escopo #36 (nivel 2)
+  (sem simbolos)
+
+Escopo #38 (nivel 2)
+  (sem simbolos)
+
+Escopo #39 (nivel 2)
+  (sem simbolos)
+
+Escopo #32 (nivel 1)
   - tamanhoPrograma | categoria=variavel | tipo=int | vetor=nao
   - endereco | categoria=variavel | tipo=int | vetor=nao
   - indice | categoria=variavel | tipo=int | vetor=nao
   - nome | categoria=variavel | tipo=int | vetor=nao
   - i | categoria=variavel | tipo=int | vetor=nao
-
-Escopo #38 (nivel 3)
-  (sem simbolos)
-
-Escopo #39 (nivel 3)
-  (sem simbolos)
-
-Escopo #40 (nivel 3)
-  (sem simbolos)
-
-Escopo #41 (nivel 3)
-  (sem simbolos)
 
 Escopo #42 (nivel 3)
   (sem simbolos)
@@ -137,35 +138,47 @@ Escopo #42 (nivel 3)
 Escopo #43 (nivel 3)
   (sem simbolos)
 
-Escopo #45 (nivel 4)
+Escopo #44 (nivel 3)
   (sem simbolos)
 
-Escopo #46 (nivel 4)
+Escopo #45 (nivel 3)
   (sem simbolos)
 
-Escopo #47 (nivel 4)
+Escopo #46 (nivel 3)
   (sem simbolos)
 
-Escopo #48 (nivel 4)
+Escopo #47 (nivel 3)
   (sem simbolos)
 
 Escopo #49 (nivel 4)
   (sem simbolos)
 
-Escopo #44 (nivel 3)
+Escopo #50 (nivel 4)
   (sem simbolos)
 
-Escopo #37 (nivel 2)
+Escopo #51 (nivel 4)
   (sem simbolos)
 
-Escopo #36 (nivel 1)
+Escopo #52 (nivel 4)
+  (sem simbolos)
+
+Escopo #53 (nivel 4)
+  (sem simbolos)
+
+Escopo #48 (nivel 3)
+  (sem simbolos)
+
+Escopo #41 (nivel 2)
+  (sem simbolos)
+
+Escopo #40 (nivel 1)
   - codigoRetorno | categoria=variavel | tipo=int | vetor=nao
   - opcao | categoria=variavel | tipo=int | vetor=nao
 
-Escopo #51 (nivel 2)
+Escopo #55 (nivel 2)
   (sem simbolos)
 
-Escopo #50 (nivel 1)
+Escopo #54 (nivel 1)
   - i | categoria=variavel | tipo=int | vetor=nao
 
 Escopo #0 (nivel 0)
@@ -178,6 +191,7 @@ Escopo #0 (nivel 0)
   - roundRobin | categoria=funcao | tipo=int | vetor=nao
   - executarSemPreempcao | categoria=funcao | tipo=int | vetor=nao
   - escolherPrograma | categoria=funcao | tipo=int | vetor=nao
+  - sap | categoria=funcao | tipo=void | vetor=nao
   - tamanhoDadosSO | categoria=variavel | tipo=int | vetor=nao
   - tamanhoDados | categoria=variavel | tipo=int | vetor=nao
   - tamanhoArquivo | categoria=variavel | tipo=int | vetor=nao
@@ -185,11 +199,16 @@ Escopo #0 (nivel 0)
   - ocupadoHD | categoria=variavel | tipo=int | vetor=sim | tamanho=10
   - posicaoHD | categoria=variavel | tipo=int | vetor=sim | tamanho=10
   - programasHD | categoria=variavel | tipo=int | vetor=sim | tamanho=10
+  - definirSAP | categoria=funcao | tipo=void | vetor=nao
+  - retornarPrograma | categoria=funcao | tipo=void | vetor=nao
+  - retornarSO | categoria=funcao | tipo=void | vetor=nao
+  - lerDadoOutput | categoria=funcao | tipo=int | vetor=nao
+  - guardarDadoInput | categoria=funcao | tipo=void | vetor=nao
   - executarSO | categoria=funcao | tipo=void | vetor=nao
   - carregarSO | categoria=funcao | tipo=void | vetor=nao
   - inputPrograma | categoria=funcao | tipo=void | vetor=nao
   - configurarPCInicial | categoria=funcao | tipo=void | vetor=nao
-  - lerStatusFinalizacao | categoria=funcao | tipo=int | vetor=nao
+  - lerRegistradorStatus | categoria=funcao | tipo=int | vetor=nao
   - guardarStatusFinalizacao | categoria=funcao | tipo=void | vetor=nao
   - configurarQuantum | categoria=funcao | tipo=void | vetor=nao
   - escreverLCD | categoria=funcao | tipo=void | vetor=nao

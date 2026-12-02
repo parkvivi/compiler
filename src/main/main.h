@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include "dot.h"
 #include "gci.h"
@@ -13,5 +14,7 @@
 extern FILE* yyin;
 extern int linha_atual;
 extern int yyparse();
+
+extern bool modo_sistema;
 
 #endif

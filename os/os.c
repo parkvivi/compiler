@@ -8,18 +8,24 @@ int tamanhoArquivo;     /* guarda tamanho de um programa de usuário (fixo) */
 int tamanhoDados;
 int tamanhoDadosSO;     /* guarda tamanho do espaço de endereçamento do SO */
 
-/*
-void isr(void) {
-        desabilitar interrupções
-        salvar contexto
-        RIR0 RX
-            RX == 1 (hwi)? --> restaura contexto e pular para end em RIR2
-            RX == 0 (swi)? 
-                R28 == 0 (fim)? --> restaura contexto e pula para end em RIR2
-                R28 == 1 (in)? --> executa IN R0 e retorna
-                R28 == 2 (out)? --> executa OUT R0 e retorna
+void sap(void) {
+    int motivo;
+    int dado;
+
+    motivo = lerRegistradorStatus();
+
+    if (motivo <= 1) {
+        retornarSO();
+    } else if (motivo == 2) {
+        dado = input();
+        guardarDadoInput(dado);
+    } else if (motivo == 3) {
+        dado = lerDadoOutput();
+        output(dado);
+    }
+
+    retornarPrograma();
 }
-*/
 
 int escolherPrograma(void) {
     int i;
@@ -192,12 +198,12 @@ int executarComPreempcao(void) {
             restaurarContexto();                                /* restaura contexto do programa de usuário */
             configurarQuantum(50);                              /* configura quantum e habilita interrupções */
             executarPrograma();
-            preservarContexto();                                /* preserva contexto do programa de usuário */
+            /* preservarContexto();                                preserva contexto do programa de usuário */
             configurarBase(0);                                  /* base -> SISTEMA OPERACIONAL */
-            guardarStatusFinalizacao();                         /* guarda R28 (reg de status) na posição 28 do BCP do SO */
+            guardarStatusFinalizacao();                         /* guarda R28 na posição 28 do BCP do SO */
             restaurarContexto();                                /* restaura contexto do SO */
 
-            flagFim = lerStatusFinalizacao();                   /* lê R28 e decide se programa de usuário finalizou sua execução */
+            flagFim = lerRegistradorStatus();                   /* lê R28 e decide se programa de usuário finalizou sua execução */
             if (flagFim == 1) {
                 quantidadeProgramasFinalizados = quantidadeProgramasFinalizados + 1;
                 programasFinalizados[i] = 1;
@@ -406,10 +412,11 @@ void shellprompt(void) {
         codigoRetorno = 0;
 
         limparLCD();
-        escreverLCD(1, 109);
-        escreverLCD(2, 101);
-        escreverLCD(3, 110);
-        escreverLCD(4, 117);
+        escreverLCD(1, 109);    /* m */
+        escreverLCD(2, 101);    /* e */
+        escreverLCD(3, 110);    /* n */
+        escreverLCD(4, 117);    /* u */
+        escreverLCD(5, 58);     /* : */
 
         escreverLCD(6, 49);     /* 1 */ 
         escreverLCD(7, 126);    /* -> */ 
@@ -420,17 +427,17 @@ void shellprompt(void) {
         escreverLCD(12, 126);   /* -> */  
         escreverLCD(13, 80);    /* P */ 
 
-        escreverLCD(16, 51);    /* 3 */
-        escreverLCD(17, 126);   /* -> */
-        escreverLCD(18, 82);    /* R */
+        escreverLCD(18, 51);    /* 3 */
+        escreverLCD(19, 126);   /* -> */
+        escreverLCD(20, 82);    /* R */
 
-        escreverLCD(20, 52);    /* 4 */
-        escreverLCD(21, 126);   /* -> */
-        escreverLCD(22, 68);    /* D */
+        escreverLCD(22, 52);    /* 4 */
+        escreverLCD(23, 126);   /* -> */
+        escreverLCD(24, 68);    /* D */
 
-        escreverLCD(24, 53);    /* 5 */
-        escreverLCD(25, 126);   /* -> */
-        escreverLCD(26, 67);    /* C */
+        escreverLCD(26, 53);    /* 5 */
+        escreverLCD(27, 126);   /* -> */
+        escreverLCD(28, 67);    /* C */
 
         opcao = input();
 
@@ -496,6 +503,8 @@ void main(void) {
         ocupadoHD[i] = 1;
         i = i + 1;
     }
+
+    definirSAP();
 
     limparLCD();
     escreverLCD(6, 109);    /* m */

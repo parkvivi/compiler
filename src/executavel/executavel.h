@@ -8,7 +8,8 @@
 #define TAM_IMEDIATO_TIPO_M 13
 #define TAM_IMEDIATO_TIPO_A 6
 
-#define COMECO_PROGRAMA 0 // offset do programa na memória de instruções
+#define COMECO_SO 0                     // offset do SO na memória de instruções
+#define COMECO_PROGRAMA_USUARIO 1800    // offset do programa de usuário na memória de instruções
 
 typedef struct EnderecoLabel {
     char* label;

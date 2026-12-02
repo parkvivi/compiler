@@ -1,3 +1,4 @@
+#include "main.h"
 #include "gci.h"
 #include "caminho_saida.h"
 
@@ -278,10 +279,15 @@ char* operacaoQuadrupla(OperacaoQuadrupla tipo) {
         case GCI_ESCREVERLCD:       return "ESCREVER_LCD";
         case GCI_CONFIGURARQUANTUM: return "CONFIGURAR_QUANTUM";
         case GCI_GUARDARSTATUSFINALIZACAO:  return "GUARDAR_STATUS_FINALIZACAO";
-        case GCI_LERSTATUSFINALIZACAO:      return "LER_STATUS_FINALIZACAO";
+        case GCI_LERREGISTRADORSTATUS:      return "LER_REGISTRADOR_STATUS";
         case GCI_CONFIGURARPCINICIAL:       return "CONFIGURAR_PC_INICIAL";
         case GCI_CARREGARSO:                return "CARREGAR_SO";
         case GCI_EXECUTARSO:                return "EXECUTAR_SO";
+        case GCI_GUARDARDADOINPUT:          return "GUARDAR_DADO_INPUT";
+        case GCI_LERDADOOUTPUT:             return "LER_DADO_INPUT";
+        case GCI_RETORNARSO:                return "RETORNAR_SO";
+        case GCI_RETORNARPROGRAMA:          return "RETORNAR_PROGRAMA";
+        case GCI_DEFINIRSAP:                return "DEFINIR_SAP";
         default:            return  NULL;
     }
 }
@@ -517,15 +523,18 @@ char* gerarQuadruplas(AST* no, char* nomeFuncaoAtual, bool percorrerIrmaos, int 
 
             bool ehOutput = (strcmp(nomeFuncaoChamada, "output") == 0);
             // qualquer função reservada para o SO
-            bool ehFuncaoSO = ((strcmp(nomeFuncaoChamada, "preservarContexto") == 0) || (strcmp(nomeFuncaoChamada, "executarPrograma") == 0) ||
+            bool ehFuncaoSO =  (modo_sistema == true && ((strcmp(nomeFuncaoChamada, "preservarContexto") == 0) || (strcmp(nomeFuncaoChamada, "executarPrograma") == 0) ||
                                (strcmp(nomeFuncaoChamada, "restaurarContexto") == 0) || (strcmp(nomeFuncaoChamada, "carregarPrograma") == 0) ||
                                (strcmp(nomeFuncaoChamada, "configurarBase") == 0) || (strcmp(nomeFuncaoChamada, "limparLCD") == 0) ||
                                (strcmp(nomeFuncaoChamada, "escreverLCD") == 0) || (strcmp(nomeFuncaoChamada, "configurarQuantum") == 0) ||
-                               (strcmp(nomeFuncaoChamada, "guardarStatusFinalizacao") == 0) || (strcmp(nomeFuncaoChamada, "lerStatusFinalizacao") == 0) ||
+                               (strcmp(nomeFuncaoChamada, "guardarStatusFinalizacao") == 0) || (strcmp(nomeFuncaoChamada, "lerRegistradorStatus") == 0) ||
                                (strcmp(nomeFuncaoChamada, "configurarPCInicial") == 0) || (strcmp(nomeFuncaoChamada, "inputPrograma") == 0) ||
-                               (strcmp(nomeFuncaoChamada, "carregarSO") == 0) || (strcmp(nomeFuncaoChamada, "executarSO") == 0));
-            bool ehFuncaoSOComArgumentos = ((strcmp(nomeFuncaoChamada, "carregarPrograma") == 0) || (strcmp(nomeFuncaoChamada, "configurarBase") == 0) ||
-                                            (strcmp(nomeFuncaoChamada, "inputPrograma") == 0) || (strcmp(nomeFuncaoChamada, "carregarSO") == 0));
+                               (strcmp(nomeFuncaoChamada, "carregarSO") == 0) || (strcmp(nomeFuncaoChamada, "executarSO") == 0) ||
+                               (strcmp(nomeFuncaoChamada, "guardarDadoInput") == 0) || (strcmp(nomeFuncaoChamada, "lerDadoOutput") == 0) ||
+                               (strcmp(nomeFuncaoChamada, "retornarSO") == 0) || (strcmp(nomeFuncaoChamada, "retornarPrograma") == 0) ||
+                               (strcmp(nomeFuncaoChamada, "definirSAP") == 0)));
+            bool ehFuncaoSOComArgumentos =  (modo_sistema == true && ((strcmp(nomeFuncaoChamada, "carregarPrograma") == 0) || (strcmp(nomeFuncaoChamada, "configurarBase") == 0) ||
+                                            (strcmp(nomeFuncaoChamada, "inputPrograma") == 0) || (strcmp(nomeFuncaoChamada, "carregarSO") == 0)));
             bool mudarContexto = (strcmp(nomeFuncaoChamada, "input") != 0 && ehOutput == false && ehFuncaoSO == false);
 
             if (mudarContexto == true) {
@@ -538,8 +547,8 @@ char* gerarQuadruplas(AST* no, char* nomeFuncaoAtual, bool percorrerIrmaos, int 
                 emitirQuadrupla(GCI_MOVE, origemArgumento, NULL, "t0", NULL);
 
                 liberarTemporario(origemArgumento, true);
-            } else if ((strcmp(nomeFuncaoChamada, "escreverLCD") != 0) && (strcmp(nomeFuncaoChamada, "configurarQuantum") != 0) &&
-                       (strcmp(nomeFuncaoChamada, "configurarPCInicial") != 0)) {
+            } else if ((modo_sistema == false) || ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "escreverLCD") != 0) && (strcmp(nomeFuncaoChamada, "configurarQuantum") != 0) &&
+                       (strcmp(nomeFuncaoChamada, "configurarPCInicial") != 0) && (strcmp(nomeFuncaoChamada, "guardarDadoInput") != 0))) {
                 for (AST* argumento=no->filhos[0]; argumento!=NULL; argumento=argumento->irmao) {
                     char* origemArgumento = gerarQuadruplas(argumento, nomeFuncaoAtual, false, nivelEscopo + 1, true);
                     emitirQuadrupla(GCI_ARG, origemArgumento, NULL, NULL, NULL);
@@ -555,19 +564,19 @@ char* gerarQuadruplas(AST* no, char* nomeFuncaoAtual, bool percorrerIrmaos, int 
             char quantidadeArgumentos[20];
             sprintf(quantidadeArgumentos, "%d", no->simbolo->quantidadeParametros);
 
-            if (strcmp(nomeFuncaoChamada, "carregarPrograma") == 0) {
+            if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "carregarPrograma") == 0)) {
                 emitirQuadrupla(GCI_CARREGARPROGRAMA, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "preservarContexto") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "preservarContexto") == 0)) {
                 emitirQuadrupla(GCI_PRESERVARCONTEXTO, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "configurarBase") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "configurarBase") == 0)) {
                 emitirQuadrupla(GCI_CONFIGURARBASE, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "executarPrograma") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "executarPrograma") == 0)) {
                 emitirQuadrupla(GCI_EXECUTARPROGRAMA, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "restaurarContexto") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "restaurarContexto") == 0)) {
                 emitirQuadrupla(GCI_RESTAURARCONTEXTO, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "limparLCD") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "limparLCD") == 0)) {
                 emitirQuadrupla(GCI_LIMPARLCD, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "escreverLCD") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "escreverLCD") == 0)) {
                 char* enderecoLCD = gerarQuadruplas(no->filhos[0], nomeFuncaoAtual, false, nivelEscopo, true);
                 char* dadoLCD = gerarQuadruplas(no->filhos[0]->irmao, nomeFuncaoAtual, false, nivelEscopo, true);
 
@@ -580,26 +589,38 @@ char* gerarQuadruplas(AST* no, char* nomeFuncaoAtual, bool percorrerIrmaos, int 
                 if (liberarTemporario(dadoLCD, false) == 2) {
                     liberarTemporario(dadoLCD, true);
                 }
-            } else if (strcmp(nomeFuncaoChamada, "configurarQuantum") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "configurarQuantum") == 0)) {
                 char valorQuantum[80];
                 sprintf(valorQuantum, "%d", no->filhos[0]->dado.valor);
 
                 emitirQuadrupla(GCI_CONFIGURARQUANTUM, NULL, NULL, valorQuantum, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "guardarStatusFinalizacao") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "guardarStatusFinalizacao") == 0)) {
                 emitirQuadrupla(GCI_GUARDARSTATUSFINALIZACAO, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "lerStatusFinalizacao") == 0) {
-                emitirQuadrupla(GCI_LERSTATUSFINALIZACAO, NULL, NULL, "t0", no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "configurarPCInicial") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "lerRegistradorStatus") == 0)) {
+                emitirQuadrupla(GCI_LERREGISTRADORSTATUS, NULL, NULL, "t0", no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "configurarPCInicial") == 0)) {
                 char PCInicial[80];
                 sprintf(PCInicial, "%d", no->filhos[0]->dado.valor);
 
                 emitirQuadrupla(GCI_CONFIGURARPCINICIAL, NULL, NULL, PCInicial, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "inputPrograma") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "inputPrograma") == 0)) {
                 emitirQuadrupla(GCI_INPUTPROGRAMA, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "carregarSO") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "carregarSO") == 0)) {
                 emitirQuadrupla(GCI_CARREGARSO, NULL, NULL, NULL, no->simbolo);
-            } else if (strcmp(nomeFuncaoChamada, "executarSO") == 0) {
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "executarSO") == 0)) {
                 emitirQuadrupla(GCI_EXECUTARSO, NULL, NULL, NULL, no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "guardarDadoInput") == 0)) {
+                char* dadoInput = gerarQuadruplas(no->filhos[0], nomeFuncaoAtual, false, nivelEscopo, true);
+
+                emitirQuadrupla(GCI_GUARDARDADOINPUT, NULL, NULL, dadoInput, no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "lerDadoOutput") == 0)) {
+                emitirQuadrupla(GCI_LERDADOOUTPUT, NULL, NULL, NULL, no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "retornarSO") == 0)) {
+                emitirQuadrupla(GCI_RETORNARSO, NULL, NULL, NULL, no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "retornarPrograma") == 0)) {
+                emitirQuadrupla(GCI_RETORNARPROGRAMA, NULL, NULL, NULL, no->simbolo);
+            } else if ((modo_sistema == true) && (strcmp(nomeFuncaoChamada, "definirSAP") == 0)) {
+                emitirQuadrupla(GCI_DEFINIRSAP, NULL, NULL, NULL, no->simbolo);
             } else {
                 emitirQuadrupla(GCI_CALL, nomeFuncaoChamada, quantidadeArgumentos, destinoIntermediario, no->simbolo);
             }

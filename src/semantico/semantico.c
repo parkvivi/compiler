@@ -1,3 +1,4 @@
+#include "main.h"
 #include "semantico.h"
 #include "caminho_saida.h"
 
@@ -371,76 +372,91 @@ void analisarSemantica() {
     s->parametros = pOutput;
 
     // Funções reservadas do SO
-    s = declararSimbolo("carregarPrograma", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro (índice do programa no HD)
-    Parametro* pCarregarPrograma = (Parametro*) malloc(sizeof(Parametro));
-    pCarregarPrograma->tipoParam = TipoInt;
-    pCarregarPrograma->paramVetor = false;
-    pCarregarPrograma->prox = NULL;
-    s->parametros = pCarregarPrograma;
+    if (modo_sistema == true) {
+        s = declararSimbolo("carregarPrograma", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (índice do programa no HD)
+        Parametro* pCarregarPrograma = (Parametro*) malloc(sizeof(Parametro));
+        pCarregarPrograma->tipoParam = TipoInt;
+        pCarregarPrograma->paramVetor = false;
+        pCarregarPrograma->prox = NULL;
+        s->parametros = pCarregarPrograma;
 
-    declararSimbolo("preservarContexto", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro -> 0 ou 1 para saber destino do PC
-    s = declararSimbolo("executarPrograma", Funcao, TipoVoid, false, -1);
+        declararSimbolo("preservarContexto", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro -> 0 ou 1 para saber destino do PC
+        s = declararSimbolo("executarPrograma", Funcao, TipoVoid, false, -1);
 
-    declararSimbolo("restaurarContexto", Funcao, TipoVoid, false, -1);
-    
-    s = declararSimbolo("configurarBase", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro (endereco base do programa na memória de dados)
-    Parametro* pConfigurarBase = (Parametro*) malloc(sizeof(Parametro));
-    pConfigurarBase->tipoParam = TipoInt;
-    pConfigurarBase->paramVetor = false;
-    pConfigurarBase->prox = NULL;
-    s->parametros = pConfigurarBase;
+        declararSimbolo("restaurarContexto", Funcao, TipoVoid, false, -1);
+        
+        s = declararSimbolo("configurarBase", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (endereco base do programa na memória de dados)
+        Parametro* pConfigurarBase = (Parametro*) malloc(sizeof(Parametro));
+        pConfigurarBase->tipoParam = TipoInt;
+        pConfigurarBase->paramVetor = false;
+        pConfigurarBase->prox = NULL;
+        s->parametros = pConfigurarBase;
 
-    declararSimbolo("limparLCD", Funcao, TipoVoid, false, -1);
-    s = declararSimbolo("escreverLCD", Funcao, TipoVoid, false, -1);
-    // 2 parâmetros do tipo inteiro: endereço de escrita + dado
-    Parametro* pEnderecoLCD = (Parametro*) malloc(sizeof(Parametro));
-    Parametro* pDadoLCD = (Parametro*) malloc(sizeof(Parametro));
-    pEnderecoLCD->tipoParam = TipoInt;
-    pDadoLCD->tipoParam = TipoInt;
-    pEnderecoLCD->paramVetor = false;
-    pDadoLCD->paramVetor = false;
-    pEnderecoLCD->prox = pDadoLCD;
-    pDadoLCD->prox = NULL;
-    s->parametros = pEnderecoLCD;
+        declararSimbolo("limparLCD", Funcao, TipoVoid, false, -1);
+        s = declararSimbolo("escreverLCD", Funcao, TipoVoid, false, -1);
+        // 2 parâmetros do tipo inteiro: endereço de escrita + dado
+        Parametro* pEnderecoLCD = (Parametro*) malloc(sizeof(Parametro));
+        Parametro* pDadoLCD = (Parametro*) malloc(sizeof(Parametro));
+        pEnderecoLCD->tipoParam = TipoInt;
+        pDadoLCD->tipoParam = TipoInt;
+        pEnderecoLCD->paramVetor = false;
+        pDadoLCD->paramVetor = false;
+        pEnderecoLCD->prox = pDadoLCD;
+        pDadoLCD->prox = NULL;
+        s->parametros = pEnderecoLCD;
 
-    s = declararSimbolo("configurarQuantum", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro (tamanho do quantum)
-    Parametro* pQuantum = (Parametro*) malloc(sizeof(Parametro));
-    pQuantum->tipoParam = TipoInt;
-    pQuantum->paramVetor = false;
-    pQuantum->prox = NULL;
-    s->parametros = pQuantum;
+        s = declararSimbolo("configurarQuantum", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (tamanho do quantum)
+        Parametro* pQuantum = (Parametro*) malloc(sizeof(Parametro));
+        pQuantum->tipoParam = TipoInt;
+        pQuantum->paramVetor = false;
+        pQuantum->prox = NULL;
+        s->parametros = pQuantum;
 
-    declararSimbolo("guardarStatusFinalizacao", Funcao, TipoVoid, false, -1);
-    declararSimbolo("lerStatusFinalizacao", Funcao, TipoInt, false, -1);
+        declararSimbolo("guardarStatusFinalizacao", Funcao, TipoVoid, false, -1);
+        declararSimbolo("lerRegistradorStatus", Funcao, TipoInt, false, -1);
 
-    s = declararSimbolo("configurarPCInicial", Funcao, TipoVoid, false, -1);
-    Parametro* pPCInicial = (Parametro*) malloc(sizeof(Parametro));
-    pPCInicial->tipoParam = TipoInt;
-    pPCInicial->paramVetor = false;
-    pPCInicial->prox = NULL;
-    s->parametros = pPCInicial;
+        s = declararSimbolo("configurarPCInicial", Funcao, TipoVoid, false, -1);
+        Parametro* pPCInicial = (Parametro*) malloc(sizeof(Parametro));
+        pPCInicial->tipoParam = TipoInt;
+        pPCInicial->paramVetor = false;
+        pPCInicial->prox = NULL;
+        s->parametros = pPCInicial;
 
-    s = declararSimbolo("inputPrograma", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro (índice do programa no HD)
-    Parametro* inputPrograma = (Parametro*) malloc(sizeof(Parametro));
-    inputPrograma->tipoParam = TipoInt;
-    inputPrograma->paramVetor = false;
-    inputPrograma->prox = NULL;
-    s->parametros = inputPrograma;
+        s = declararSimbolo("inputPrograma", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (índice do programa no HD)
+        Parametro* inputPrograma = (Parametro*) malloc(sizeof(Parametro));
+        inputPrograma->tipoParam = TipoInt;
+        inputPrograma->paramVetor = false;
+        inputPrograma->prox = NULL;
+        s->parametros = inputPrograma;
 
-    s = declararSimbolo("carregarSO", Funcao, TipoVoid, false, -1);
-    // 1 parâmetro do tipo inteiro (índice do programa no HD)
-    Parametro* pCarregarSO = (Parametro*) malloc(sizeof(Parametro));
-    pCarregarSO->tipoParam = TipoInt;
-    pCarregarSO->paramVetor = false;
-    pCarregarSO->prox = NULL;
-    s->parametros = pCarregarSO;
+        s = declararSimbolo("carregarSO", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (índice do SO no HD)
+        Parametro* pCarregarSO = (Parametro*) malloc(sizeof(Parametro));
+        pCarregarSO->tipoParam = TipoInt;
+        pCarregarSO->paramVetor = false;
+        pCarregarSO->prox = NULL;
+        s->parametros = pCarregarSO;
 
-    declararSimbolo("executarSO", Funcao, TipoVoid, false, -1);
+        declararSimbolo("executarSO", Funcao, TipoVoid, false, -1);
+
+        s = declararSimbolo("guardarDadoInput", Funcao, TipoVoid, false, -1);
+        // 1 parâmetro do tipo inteiro (índice do programa no HD)
+        Parametro* pGuardarDadoInput = (Parametro*) malloc(sizeof(Parametro));
+        pGuardarDadoInput->tipoParam = TipoInt;
+        pGuardarDadoInput->paramVetor = false;
+        pGuardarDadoInput->prox = NULL;
+        s->parametros = pGuardarDadoInput;
+
+        declararSimbolo("lerDadoOutput", Funcao, TipoInt, false, -1);
+        declararSimbolo("retornarSO", Funcao, TipoVoid, false, -1);
+        declararSimbolo("retornarPrograma", Funcao, TipoVoid, false, -1);
+        declararSimbolo("definirSAP", Funcao, TipoVoid, false, -1);
+    }
 
     int proximoIdEscopo = 1;
     criarTabSimbolos(raizAST, saida, 1, &proximoIdEscopo);

@@ -1,8 +1,11 @@
+#include "main.h"
 #include "executavel.h"
 #include "caminho_saida.h"
 
 EnderecoLabel* lista_labels = NULL;
 EnderecoLabel* ultimo_label = NULL;
+
+int enderecoSAP = -1;
 
 void adicionarLabel(const char* label, int endereco) {
     
@@ -181,11 +184,15 @@ char* geraOP0(OperacaoInstrucao operacao) {
         case OP_WCPSR:
         case OP_WLCD:
         case OP_LDHD:
+        case OP_RUP:
         case OP_RIR1:
+        case OP_ROS:
         case OP_WB:
         case OP_QTM:
         case OP_SWB:
         case OP_STHD:
+        case OP_SVC:
+        case OP_WSAP:
             return "11";
 
         default:
@@ -227,11 +234,15 @@ char* geraOP1(OperacaoInstrucao operacao) {
         case OP_WCPSR:  return "00101";
         case OP_WLCD:   return "00110";
         case OP_LDHD:   return "00111";
+        case OP_RUP:    return "01000";
         case OP_RIR1:   return "01001";
+        case OP_ROS:    return "01010";
         case OP_WB:     return "01011";
         case OP_QTM:    return "01100";
         case OP_SWB:    return "01101";
         case OP_STHD:   return "01110";
+        case OP_SVC:    return "01111";
+        case OP_WSAP:   return "10000";
 
         // instruções do tipo M
         default:        return NULL;
@@ -329,7 +340,9 @@ void assemblyParaBinario(FILE* arquivo) {
                 
             case OP_LDR:
             case OP_STR:
-            {
+            {   
+                char* imediato;
+
                 fprintf(arquivo, "%s%c%c%c%s", op0, bitS, bitI, bitR, rn);
 
                 if (instrucao->operacao == OP_LDR) {
@@ -338,7 +351,15 @@ void assemblyParaBinario(FILE* arquivo) {
                     fprintf(arquivo, "%s", rm);
                 }
 
-                char* imediato = decimalParaBinario(instrucao->imediato, TAM_IMEDIATO_TIPO_M);
+                if ((modo_sistema == true) && (enderecoSAP != -1) && (instrucao->imediato != NULL) && (strcmp(instrucao->imediato, SERVICO_INTERRUPCAO) == 0)) {
+                    char buffer[80];
+                    sprintf(buffer, "%d", enderecoSAP);
+
+                    imediato = decimalParaBinario(buffer, TAM_IMEDIATO_TIPO_M);
+                } else {
+                    imediato = decimalParaBinario(instrucao->imediato, TAM_IMEDIATO_TIPO_M);
+                }
+
                 char* endereco = decimalParaBinario(instrucao->endereco, TAM_IMEDIATO_TIPO_M);
 
                 if (instrucao->imediato == NULL) {
@@ -361,11 +382,15 @@ void assemblyParaBinario(FILE* arquivo) {
             case OP_WCPSR:
             case OP_WLCD:
             case OP_LDHD:
+            case OP_RUP:
             case OP_RIR1:
+            case OP_ROS:
             case OP_WB:
             case OP_SWB:
             case OP_QTM:
             case OP_STHD:
+            case OP_SVC:
+            case OP_WSAP:
             {
                 char* imediato = decimalParaBinario(instrucao->imediato, TAM_IMEDIATO_TIPO_A);
                 fprintf(arquivo, "%s%s%s%s%s%s", op0, op1, rn, rd, rm, imediato);
@@ -384,10 +409,14 @@ void assemblyParaBinario(FILE* arquivo) {
 void gerarExecutavel() {
 
     // calcula endereços absolutos dos labels
-    int endereco = COMECO_PROGRAMA;
+    int endereco = ((modo_sistema == true) ? COMECO_SO : COMECO_PROGRAMA_USUARIO);
     for (Instrucao* i=lista_instrucoes; i!=NULL; i=i->prox) {
         if (i->label != NULL) {
             adicionarLabel(i->label, endereco);
+
+            if ((modo_sistema == true) && (strcmp(i->label, SERVICO_INTERRUPCAO) == 0)) {
+                enderecoSAP = endereco;
+            }
         }
 
         endereco++;

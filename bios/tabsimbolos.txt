@@ -10,11 +10,16 @@ Escopo #2 (nivel 1)
 Escopo #0 (nivel 0)
   - main | categoria=funcao | tipo=void | vetor=nao
   - testePartida | categoria=funcao | tipo=void | vetor=nao
+  - definirSAP | categoria=funcao | tipo=void | vetor=nao
+  - retornarPrograma | categoria=funcao | tipo=void | vetor=nao
+  - retornarSO | categoria=funcao | tipo=void | vetor=nao
+  - lerDadoOutput | categoria=funcao | tipo=int | vetor=nao
+  - guardarDadoInput | categoria=funcao | tipo=void | vetor=nao
   - executarSO | categoria=funcao | tipo=void | vetor=nao
   - carregarSO | categoria=funcao | tipo=void | vetor=nao
   - inputPrograma | categoria=funcao | tipo=void | vetor=nao
   - configurarPCInicial | categoria=funcao | tipo=void | vetor=nao
-  - lerStatusFinalizacao | categoria=funcao | tipo=int | vetor=nao
+  - lerRegistradorStatus | categoria=funcao | tipo=int | vetor=nao
   - guardarStatusFinalizacao | categoria=funcao | tipo=void | vetor=nao
   - configurarQuantum | categoria=funcao | tipo=void | vetor=nao
   - escreverLCD | categoria=funcao | tipo=void | vetor=nao

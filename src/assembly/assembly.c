@@ -1,3 +1,4 @@
+#include "main.h"
 #include "assembly.h"
 #include "caminho_saida.h"
 
@@ -82,11 +83,15 @@ char* operacaoInstrucao(OperacaoInstrucao operacao) {
         case OP_WCPSR:  return "WCPSR";
         case OP_WLCD:   return "WLCD";
         case OP_LDHD:   return "LDHD";
+        case OP_RUP:    return "RUP";
         case OP_RIR1:   return "RIR1";
+        case OP_ROS:    return "ROS";
         case OP_WB:     return "WB";
-        case OP_SWB:    return "SWB";
         case OP_QTM:    return "QTM";
+        case OP_SWB:    return "SWB";
         case OP_STHD:   return "STHD";
+        case OP_SVC:    return "SVC";
+        case OP_WSAP:   return "WSAP";
         default:        return NULL;
     }
 }
@@ -305,6 +310,7 @@ void imprimirInstrucoes(FILE *arquivo) {
             case OP_WCPSR:
             case OP_WB:
             case OP_QTM:
+            case OP_WSAP:
                 fprintf(arquivo, " %s\n",
                     instrucao->rn
                 );
@@ -321,6 +327,12 @@ void imprimirInstrucoes(FILE *arquivo) {
             case OP_WLCD:
                 fprintf(arquivo, " %s, #%s\n",
                     instrucao->rn,
+                    instrucao->imediato
+                );
+                continue;
+
+            case OP_SVC:
+                fprintf(arquivo, " #%s\n",
                     instrucao->imediato
                 );
                 continue;
@@ -505,9 +517,55 @@ void quadruplasParaAssembly() {
 
                 quantidadeParametros = quad->simbolo->quantidadeParametros;
 
+                if ((modo_sistema == true) && (strcmp(quad->argumento1, SERVICO_INTERRUPCAO) == 0)) {
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R0", NULL, "0");      // STR R0, =0
+                
+                    labelAtual = NULL;
+                    sufixoAtual = SUFIXO_AL;
+
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R1", NULL, "1");      // STR R1, =1
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R2", NULL, "2");      // STR R2, =2
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R3", NULL, "3");      // STR R3, =3
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R4", NULL, "4");      // STR R4, =4
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R5", NULL, "5");      // STR R5, =5
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R6", NULL, "6");      // STR R6, =6
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R7", NULL, "7");      // STR R7, =7
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R8", NULL, "8");      // STR R8, =8
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R9", NULL, "9");      // STR R9, =9
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R10", NULL, "10");    // STR R10, =10
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R11", NULL, "11");    // STR R11, =11
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R12", NULL, "12");    // STR R12, =12
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R13", NULL, "13");    // STR R13, =13
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R14", NULL, "14");    // STR R14, =14
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R15", NULL, "15");    // STR R15, =15
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R16", NULL, "16");    // STR R16, =16
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R17", NULL, "17");    // STR R17, =17
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R18", NULL, "18");    // STR R18, =18
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R19", NULL, "19");    // STR R19, =19
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R20", NULL, "20");    // STR R20, =20
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R21", NULL, "21");    // STR R21, =21
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R22", NULL, "22");    // STR R22, =22
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R23", NULL, "23");    // STR R23, =23
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R24", NULL, "24");    // STR R24, =24
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R25", NULL, "25");    // STR R25, =25
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R26", NULL, "26");    // STR R26, =26
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R27", NULL, "27");    // STR R27, =27
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R28", NULL, "28");    // STR R28, =28
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R29", NULL, "29");    // STR R29, =29
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R30", NULL, "30");    // STR R30, =30
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R31", NULL, "31");    // STR R31, =31
+
+                    emitirInstrucao(OP_RCPSR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);     // RCPSR R27
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "32");       // STR R27, =32
+
+                    emitirInstrucao(OP_RIR1, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);      // RIR1 R27
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "33");       // STR R27, =33
+                }
+
                 emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, SP, FP, NULL, NULL);  // STR FP, SP      -> guarda FP antigo
 
                 labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
 
                 emitirInstrucao(OP_MOV, sufixoAtual, labelAtual, FP, NULL, SP, NULL, NULL);  // MOV FP, SP      -> atualiza FP
                 emitirInstrucao(OP_ADD, sufixoAtual, labelAtual, SP, SP, NULL, "1", NULL);   // ADD SP, SP, #1
@@ -518,14 +576,30 @@ void quadruplasParaAssembly() {
             }
 
             case GCI_CALL:
-            {
+            {   
                 if (strcmp(quad->argumento1, "input") == 0) {
-                    rd = temporariosParaRegistradores(quad->argumento3);
-                    emitirInstrucao(OP_IN, sufixoAtual, labelAtual, rd, NULL, NULL, NULL, NULL);
-                    emitirInstrucao(OP_NOP, SUFIXO_AL, NULL, NULL, NULL, NULL, NULL, NULL);
+                    if (modo_sistema == false) {
+                        emitirInstrucao(OP_SVC, sufixoAtual, labelAtual, SR, NULL, NULL, CODIGO_INPUT, NULL);
+                    } else {
+                        rd = temporariosParaRegistradores(quad->argumento3);
+                        emitirInstrucao(OP_IN, sufixoAtual, labelAtual, rd, NULL, NULL, NULL, NULL);
+
+                        labelAtual = NULL;
+                        sufixoAtual = SUFIXO_AL;
+
+                        emitirInstrucao(OP_NOP, SUFIXO_AL, NULL, NULL, NULL, NULL, NULL, NULL);
+                    }
                 } else if (strcmp(quad->argumento1, "output") == 0) {
-                    emitirInstrucao(OP_OUT, sufixoAtual, labelAtual, NULL, RR, NULL, NULL, NULL);
-                    emitirInstrucao(OP_NOP, SUFIXO_AL, NULL, NULL, NULL, NULL, NULL, NULL);
+                    if (modo_sistema == false) {
+                        emitirInstrucao(OP_SVC, sufixoAtual, labelAtual, SR, NULL, NULL, CODIGO_OUTPUT, NULL);
+                    } else {
+                        emitirInstrucao(OP_OUT, sufixoAtual, labelAtual, NULL, RR, NULL, NULL, NULL);
+
+                        labelAtual = NULL;
+                        sufixoAtual = SUFIXO_AL;
+                        
+                        emitirInstrucao(OP_NOP, SUFIXO_AL, NULL, NULL, NULL, NULL, NULL, NULL);
+                    }
                 } else {
                     char decremento[20];
                     int decrementoInteiro = atoi(quad->argumento2);
@@ -623,6 +697,13 @@ void quadruplasParaAssembly() {
             case GCI_RETURN:
             case GCI_END:
             {
+                if ((quad->operacao == GCI_END) && (strcmp(quad->argumento1, SERVICO_INTERRUPCAO) == 0)) {
+                    labelAtual = NULL;
+                    sufixoAtual = SUFIXO_AL;
+
+                    break;
+                }
+
                 if (quad->operacao == GCI_RETURN && quad->argumento1 != NULL) {
                     if (ehTemporario(quad->argumento1) == true) {
                         rm = temporariosParaRegistradores(quad->argumento1);
@@ -654,6 +735,7 @@ void quadruplasParaAssembly() {
                 emitirInstrucao(OP_MOV, sufixoAtual, labelAtual, SP, NULL, FP, NULL, NULL);     // MOV SP, FP       -> torna topo da pilha = endereço do fp atual (que guarda endereço do fp antigo)
                 emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, FP, SP, NULL, NULL, NULL);     // LDR FP, SP       -> atualiza fp para fp antigo
                 emitirInstrucao(OP_BX, sufixoAtual, labelAtual, NULL, LR, NULL, NULL, NULL);    // BX LR            -> retorna da função
+                
                 break;
             }
 
@@ -773,7 +855,11 @@ void quadruplasParaAssembly() {
 
             case GCI_HALT:
             {
-                emitirInstrucao(OP_HLT, sufixoAtual, labelAtual, NULL, NULL, NULL, NULL, NULL);
+                if (modo_sistema == false) {
+                    emitirInstrucao(OP_SVC, sufixoAtual, labelAtual, SR, NULL, NULL, CODIGO_FIM, NULL);
+                } else {
+                    emitirInstrucao(OP_HLT, sufixoAtual, labelAtual, NULL, NULL, NULL, NULL, NULL);
+                }
 
                 labelAtual = NULL;
                 sufixoAtual = SUFIXO_AL;
@@ -922,11 +1008,12 @@ void quadruplasParaAssembly() {
 
             case GCI_EXECUTARPROGRAMA:
             {
-                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, "33");   // LDR R27, =33
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, "33");      // LDR R27, =33
 
                 labelAtual = NULL;
                 sufixoAtual = SUFIXO_AL;
 
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, SR, NULL, NULL, "0", NULL);        // LDR R28, #0
                 emitirInstrucao(OP_BUP, sufixoAtual, labelAtual, NULL, OSR, NULL, NULL, NULL);      // BUP R27
                 emitirInstrucao(OP_NOP, sufixoAtual, labelAtual, NULL, NULL, NULL, NULL, NULL);     // NOP
                 break;
@@ -1077,7 +1164,7 @@ void quadruplasParaAssembly() {
                 break;
             }
 
-            case GCI_LERSTATUSFINALIZACAO:
+            case GCI_LERREGISTRADORSTATUS:
             {
                 char* destino = temporariosParaRegistradores(quad->argumento3);
 
@@ -1085,6 +1172,7 @@ void quadruplasParaAssembly() {
 
                 labelAtual = NULL;
                 sufixoAtual = SUFIXO_AL;
+
                 break;
             }
 
@@ -1133,6 +1221,136 @@ void quadruplasParaAssembly() {
                 break;
             }
 
+            case GCI_GUARDARDADOINPUT:
+            {
+                char* dadoInput = temporariosParaRegistradores(quad->argumento3);
+
+                emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, dadoInput, NULL, "0");
+
+                labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
+                break;
+            }
+
+            case GCI_LERDADOOUTPUT:
+            {
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, RR, NULL, NULL, NULL, "0");
+                
+                labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
+                break;
+            }
+
+            case GCI_RETORNARSO:
+            {
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, "32");      // LDR R27, =32
+                
+                labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
+
+                emitirInstrucao(OP_WCPSR, sufixoAtual, labelAtual, NULL, OSR, NULL, NULL, NULL);    // WCPSR R27
+
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R0", NULL, NULL, NULL, "0");      // LDR R0, =0
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R1", NULL, NULL, NULL, "1");      // LDR R1, =1
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R2", NULL, NULL, NULL, "2");      // LDR R2, =2
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R3", NULL, NULL, NULL, "3");      // LDR R3, =3
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R4", NULL, NULL, NULL, "4");      // LDR R4, =4
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R5", NULL, NULL, NULL, "5");      // LDR R5, =5
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R6", NULL, NULL, NULL, "6");      // LDR R6, =6
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R7", NULL, NULL, NULL, "7");      // LDR R7, =7
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R8", NULL, NULL, NULL, "8");      // LDR R8, =8
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R9", NULL, NULL, NULL, "9");      // LDR R9, =9
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R10", NULL, NULL, NULL, "10");    // LDR R10, =10
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R11", NULL, NULL, NULL, "11");    // LDR R11, =11
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R12", NULL, NULL, NULL, "12");    // LDR R12, =12
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R13", NULL, NULL, NULL, "13");    // LDR R13, =13
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R14", NULL, NULL, NULL, "14");    // LDR R14, =14
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R15", NULL, NULL, NULL, "15");    // LDR R15, =15
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R16", NULL, NULL, NULL, "16");    // LDR R16, =16
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R17", NULL, NULL, NULL, "17");    // LDR R17, =17
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R18", NULL, NULL, NULL, "18");    // LDR R18, =18
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R19", NULL, NULL, NULL, "19");    // LDR R19, =19
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R20", NULL, NULL, NULL, "20");    // LDR R20, =20
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R21", NULL, NULL, NULL, "21");    // LDR R21, =21
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R22", NULL, NULL, NULL, "22");    // LDR R22, =22
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R23", NULL, NULL, NULL, "23");    // LDR R23, =23
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R24", NULL, NULL, NULL, "24");    // LDR R24, =24
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R25", NULL, NULL, NULL, "25");    // LDR R25, =25
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R26", NULL, NULL, NULL, "26");    // LDR R26, =26
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R27", NULL, NULL, NULL, "27");    // LDR R27, =27
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R28", NULL, NULL, NULL, "28");    // LDR R28, =28
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R29", NULL, NULL, NULL, "29");    // LDR R29, =29
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R30", NULL, NULL, NULL, "30");    // LDR R30, =30
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R31", NULL, NULL, NULL, "31");    // LDR R31, =31
+
+                emitirInstrucao(OP_ROS, sufixoAtual, labelAtual, NULL, NULL, NULL, NULL, NULL);
+                
+                break;
+            }
+
+            case GCI_RETORNARPROGRAMA:
+            {
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, "32");      // LDR R27, =32
+                
+                labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
+
+                emitirInstrucao(OP_WCPSR, sufixoAtual, labelAtual, NULL, OSR, NULL, NULL, NULL);    // WCPSR R27
+
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R0", NULL, NULL, NULL, "0");      // LDR R0, =0
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R1", NULL, NULL, NULL, "1");      // LDR R1, =1
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R2", NULL, NULL, NULL, "2");      // LDR R2, =2
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R3", NULL, NULL, NULL, "3");      // LDR R3, =3
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R4", NULL, NULL, NULL, "4");      // LDR R4, =4
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R5", NULL, NULL, NULL, "5");      // LDR R5, =5
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R6", NULL, NULL, NULL, "6");      // LDR R6, =6
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R7", NULL, NULL, NULL, "7");      // LDR R7, =7
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R8", NULL, NULL, NULL, "8");      // LDR R8, =8
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R9", NULL, NULL, NULL, "9");      // LDR R9, =9
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R10", NULL, NULL, NULL, "10");    // LDR R10, =10
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R11", NULL, NULL, NULL, "11");    // LDR R11, =11
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R12", NULL, NULL, NULL, "12");    // LDR R12, =12
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R13", NULL, NULL, NULL, "13");    // LDR R13, =13
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R14", NULL, NULL, NULL, "14");    // LDR R14, =14
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R15", NULL, NULL, NULL, "15");    // LDR R15, =15
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R16", NULL, NULL, NULL, "16");    // LDR R16, =16
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R17", NULL, NULL, NULL, "17");    // LDR R17, =17
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R18", NULL, NULL, NULL, "18");    // LDR R18, =18
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R19", NULL, NULL, NULL, "19");    // LDR R19, =19
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R20", NULL, NULL, NULL, "20");    // LDR R20, =20
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R21", NULL, NULL, NULL, "21");    // LDR R21, =21
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R22", NULL, NULL, NULL, "22");    // LDR R22, =22
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R23", NULL, NULL, NULL, "23");    // LDR R23, =23
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R24", NULL, NULL, NULL, "24");    // LDR R24, =24
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R25", NULL, NULL, NULL, "25");    // LDR R25, =25
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R26", NULL, NULL, NULL, "26");    // LDR R26, =26
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R27", NULL, NULL, NULL, "27");    // LDR R27, =27
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R28", NULL, NULL, NULL, "28");    // LDR R28, =28
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R29", NULL, NULL, NULL, "29");    // LDR R29, =29
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R30", NULL, NULL, NULL, "30");    // LDR R30, =30
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, "R31", NULL, NULL, NULL, "31");    // LDR R31, =31
+
+                emitirInstrucao(OP_RUP, sufixoAtual, labelAtual, SR, NULL, NULL, "0", NULL);
+                
+                break;
+            }
+
+            case GCI_DEFINIRSAP:
+            {
+                char* regSAP = reservarRegistrador();
+                char* enderecoSAP = SERVICO_INTERRUPCAO;
+
+                emitirInstrucao(OP_LDR, sufixoAtual, labelAtual, regSAP, NULL, NULL, enderecoSAP, NULL);
+
+                labelAtual = NULL;
+                sufixoAtual = SUFIXO_AL;
+
+                emitirInstrucao(OP_WSAP, sufixoAtual, labelAtual, NULL, regSAP, NULL, NULL, NULL);
+
+                liberarRegistrador(regSAP);
+                break;
+            }
+
             default:
             {
                 labelAtual = NULL;
@@ -1155,6 +1373,9 @@ void gerarAssembly() {
     sprintf(tamanhoBCP, "%d", TAMANHO_BCP);
 
     emitirInstrucao(OP_MOV, SUFIXO_AL, NULL, RR, NULL, NULL, "0", NULL);            // MOV R0, #0
+    if (modo_sistema == false) {
+        emitirInstrucao(OP_MOV, SUFIXO_AL, NULL, SR, NULL, NULL, "0", NULL);        // MOV R28, #0
+    }
     emitirInstrucao(OP_MOV, SUFIXO_AL, NULL, FP, NULL, NULL, tamanhoBCP, NULL);     // MOV R29, #TAM_BCP
     emitirInstrucao(OP_MOV, SUFIXO_AL, NULL, SP, NULL, NULL, tamanhoBCP, NULL);     // MOV R30, #TAM_BCP
     emitirInstrucao(OP_MOV, SUFIXO_AL, NULL, LR, NULL, NULL, tamanhoBCP, NULL);     // MOV R31, #TAM_BCP
