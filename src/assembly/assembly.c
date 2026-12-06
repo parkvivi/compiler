@@ -555,11 +555,17 @@ void quadruplasParaAssembly() {
                     emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R30", NULL, "30");    // STR R30, =30
                     emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, "R31", NULL, "31");    // STR R31, =31
 
-                    emitirInstrucao(OP_RCPSR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);     // RCPSR R27
-                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "32");       // STR R27, =32
+                    emitirInstrucao(OP_RCPSR, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);    // RCPSR R27
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "32");      // STR R27, =32
 
-                    emitirInstrucao(OP_RIR1, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);      // RIR1 R27
-                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "33");       // STR R27, =33
+                    emitirInstrucao(OP_RIR1, sufixoAtual, labelAtual, OSR, NULL, NULL, NULL, NULL);     // RIR1 R27
+                    emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, NULL, OSR, NULL, "33");      // STR R27, =33
+
+                    char pilhaSAP[80];
+                    sprintf(pilhaSAP, "%d", COMECO_PILHA_SAP);
+
+                    emitirInstrucao(OP_MOV, sufixoAtual, labelAtual, FP, NULL, NULL, pilhaSAP, NULL);   // MOV FP, #480
+                    emitirInstrucao(OP_MOV, sufixoAtual, labelAtual, SP, NULL, NULL, pilhaSAP, NULL);   // MOV SP, #480
                 }
 
                 emitirInstrucao(OP_STR, sufixoAtual, labelAtual, NULL, SP, FP, NULL, NULL);  // STR FP, SP      -> guarda FP antigo

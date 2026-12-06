@@ -382,9 +382,7 @@ void analisarSemantica() {
         s->parametros = pCarregarPrograma;
 
         declararSimbolo("preservarContexto", Funcao, TipoVoid, false, -1);
-        // 1 parâmetro do tipo inteiro -> 0 ou 1 para saber destino do PC
-        s = declararSimbolo("executarPrograma", Funcao, TipoVoid, false, -1);
-
+        declararSimbolo("executarPrograma", Funcao, TipoVoid, false, -1);
         declararSimbolo("restaurarContexto", Funcao, TipoVoid, false, -1);
         
         s = declararSimbolo("configurarBase", Funcao, TipoVoid, false, -1);
@@ -445,7 +443,6 @@ void analisarSemantica() {
         declararSimbolo("executarSO", Funcao, TipoVoid, false, -1);
 
         s = declararSimbolo("guardarDadoInput", Funcao, TipoVoid, false, -1);
-        // 1 parâmetro do tipo inteiro (índice do programa no HD)
         Parametro* pGuardarDadoInput = (Parametro*) malloc(sizeof(Parametro));
         pGuardarDadoInput->tipoParam = TipoInt;
         pGuardarDadoInput->paramVetor = false;
