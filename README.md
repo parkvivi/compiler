@@ -13,8 +13,10 @@ Este repositório contém um compilador para a linguagem `C-`, conforme especifi
 ## Estrutura do Repositório
 ```
 compiler/
-├── documentacao/   # documentação do compilador
-├── os/             # código-fonte do sistema operacional
+├── documentacao/   # DOCUMENTAÇÃO
+│   ├── compilador/             # documentação do compilador
+│   └── mariOS/                 # documentação do sistema operacional mariOS
+├── mariOS/         # código-fonte do sistema operacional mariOS
 ├── bios/           # código-fonte da BIOS
 ├── user-programs/  # programas de usuário
 ├── src/            # CÓDIGO-FONTE
@@ -58,7 +60,7 @@ make run
 O alvo `run`:
 
 1. Compila o parser, caso necessário;
-2. Processa `os/os.c` em modo `SISTEMA`;
+2. Processa `mariOS/mariOS.c` em modo `SISTEMA`;
 3. Processa `bios/bios.c` em modo `SISTEMA`;
 4. Processa todos os programas de `user-programs/` em modo `USUARIO`.
 
@@ -82,7 +84,7 @@ make run-os
 make run-bios
 ```
 
-Os arquivos gerados são escritos, respectivamente, nas pastas `os/` e `bios/`.
+Os arquivos gerados são escritos, respectivamente, nas pastas `mariOS/` e `bios/`.
 
 ### Processar todos os programas de usuário
 
@@ -155,12 +157,12 @@ COMPILER_OUTPUT_DIR=user-programs/fatorial build/parser user-programs/fatorial/f
 - `make` ou `make all`: compila o parser
 - `make parser`: compila o parser
 - `make run`: processa o OS, o BIOS e todos os programas de usuário
-- `make run-os`: executa somente `os/os.c`
+- `make run-os`: executa somente `mariOS/mariOS.c`
 - `make run-bios`: executa somente `bios/bios.c`
 - `make run-user-programs`: executa todos os programas de usuário
 - `make compile-user-<nome>`: executa somente um programa de usuário
 - `make clean-user-<nome>`: remove os artefatos gerados por um programa de usuário
-- `make clean`: remove `build` e os artefatos gerados em `os/`, `bios/` e `user-programs/`
+- `make clean`: remove `build` e os artefatos gerados em `mariOS/`, `bios/` e `user-programs/`
 
 ## Referências
 

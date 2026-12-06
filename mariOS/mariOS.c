@@ -5,7 +5,7 @@ int ocupadoHD[10];      /* há um programa ocupando aquela posição do HD (1) o
 int tamanhoKernelSO;    /* guarda tamanho do kernel do SO */
 int tamanhoArquivo;     /* guarda tamanho de um programa de usuário (fixo) */
 
-int tamanhoDados;
+int tamanhoDados;       /* guarda tamanho do espaço de endereçamento de programas de usuário */
 int tamanhoDadosSO;     /* guarda tamanho do espaço de endereçamento do SO */
 
 void sap(void) {
@@ -354,6 +354,10 @@ int criarPrograma(void) {
     escreverLCD(20, 58);    /* : */
 
     nome = input();
+
+    if (nome == 0) {
+        return 2;   /* 0 não é um nome permitido */
+    }
 
     i = 0;
     while (i < 10) {

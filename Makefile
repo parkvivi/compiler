@@ -9,7 +9,7 @@ DOT      = dot
 LEX_SRC   = src/lexico/lexico.l
 BISON_SRC = src/sintatico/sintatico.y
 BUILD_DIR = build
-OS_DIR = os
+OS_DIR = mariOS
 BIOS_DIR = bios
 USER_PROGS_DIR = user-programs
 FATORIAL_DIR = fatorial
@@ -43,7 +43,7 @@ ifeq ($(OS),Windows_NT)
     BISON_HEADER = $(BUILD_DIR)\sintatico.tab.h
 
     PARSER_BIN = $(BUILD_DIR)\parser.exe
-    OS_INPUT  = os\os.c
+    OS_INPUT  = $(OS_DIR)\mariOS.c
     BIOS_INPUT = bios\bios.c
 else
     MKDIR_BUILD = mkdir -p $(BUILD_DIR)
@@ -55,7 +55,7 @@ else
     BISON_HEADER = $(BUILD_DIR)/sintatico.tab.h
 
     PARSER_BIN = $(BUILD_DIR)/parser
-    OS_INPUT  = os/os.c
+    OS_INPUT  = $(OS_DIR)/mariOS.c
     BIOS_INPUT = bios/bios.c
 endif
 
